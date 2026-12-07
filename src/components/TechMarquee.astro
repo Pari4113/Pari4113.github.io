@@ -1,0 +1,40 @@
+---
+import { skills } from "../data/resume";
+
+const all = Array.from(new Set(skills.flatMap((g) => g.items)));
+const mid = Math.ceil(all.length / 2);
+const rowA = all.slice(0, mid);
+const rowB = all.slice(mid);
+---
+
+<div class="border-y border-[var(--color-border)] bg-[var(--color-bg-subtle)] py-6">
+  <div class="marquee-row relative flex overflow-hidden">
+    <div class="flex shrink-0 animate-marquee-left items-center gap-3">
+      {
+        [...rowA, ...rowA].map((skill, i) => (
+          <span
+            class="whitespace-nowrap rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-3.5 py-1.5 font-mono text-xs text-[var(--color-fg-muted)]"
+            aria-hidden={i >= rowA.length ? "true" : undefined}
+          >
+            {skill}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="marquee-row relative mt-3 flex overflow-hidden">
+    <div class="flex shrink-0 animate-marquee-right items-center gap-3">
+      {
+        [...rowB, ...rowB].map((skill, i) => (
+          <span
+            class="whitespace-nowrap rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-3.5 py-1.5 font-mono text-xs text-[var(--color-fg-muted)]"
+            aria-hidden={i >= rowB.length ? "true" : undefined}
+          >
+            {skill}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</div>

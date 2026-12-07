@@ -1,0 +1,26 @@
+---
+import Section from "./Section.astro";
+import { profile } from "../data/resume";
+---
+
+<Section id="about" eyebrow="About" title="What I do">
+  <div class="grid gap-8 md:grid-cols-3">
+    <p class="text-base leading-relaxed text-[var(--color-fg-muted)] md:col-span-2">
+      {profile.summary}
+    </p>
+    <div class="card-accent-top overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-raised)] p-5">
+      <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-fg-muted)]">
+        Based in
+      </p>
+      <p class="mt-1 font-display text-lg font-semibold">{profile.location}</p>
+      <div class="mt-4 h-px bg-[var(--color-border)]"></div>
+      <p class="mt-4 font-mono text-xs uppercase tracking-widest text-[var(--color-fg-muted)]">
+        Focus
+      </p>
+      <p class="mt-1 text-sm text-[var(--color-fg-muted)]">
+        Data pipelines, quality frameworks, and analytics tooling for Data Engineering,
+        Analytics, and Operations teams.
+      </p>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,45 @@
+---
+import ThemeToggle from "./ThemeToggle.tsx";
+import { profile } from "../data/resume";
+
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#contact", label: "Contact" },
+];
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-bg)]/80 backdrop-blur-md"
+>
+  <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+    <a href="#top" class="font-display text-lg font-semibold tracking-tight">
+      Paridhi<span class="text-[var(--color-brand)]">.</span>
+    </a>
+
+    <ul class="hidden items-center gap-8 text-sm font-medium text-[var(--color-fg-muted)] md:flex">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} class="transition-colors hover:text-[var(--color-fg)]">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={profile.resumeHref}
+        download
+        class="hidden items-center gap-2 rounded-full bg-[var(--color-brand)] px-4 py-2 text-sm font-semibold text-white shadow-card transition-transform hover:-translate-y-0.5 hover:shadow-card-hover sm:inline-flex"
+      >
+        Download Résumé
+      </a>
+      <ThemeToggle client:load />
+    </div>
+  </nav>
+</header>

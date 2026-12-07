@@ -1,0 +1,38 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import SmoothScroll from "../components/SmoothScroll.tsx";
+import ScrollProgress from "../components/ScrollProgress.tsx";
+import Hero from "../components/Hero.tsx";
+import TechMarquee from "../components/TechMarquee.astro";
+import About from "../components/About.astro";
+import Experience from "../components/Experience.astro";
+import Section from "../components/Section.astro";
+import Projects from "../components/Projects.tsx";
+import Skills from "../components/Skills.astro";
+import Education from "../components/Education.astro";
+import Contact from "../components/Contact.astro";
+---
+
+<Layout>
+  <SmoothScroll client:load />
+  <ScrollProgress client:load />
+  <Nav />
+  <main>
+    <Hero client:load />
+    <TechMarquee />
+    <About />
+    <Experience />
+    <Section
+      id="projects"
+      eyebrow="Projects"
+      title="Things I've built"
+      description="End-to-end data pipelines and AI-assisted tooling — drag or click through to the code."
+    >
+      <Projects client:visible />
+    </Section>
+    <Skills />
+    <Education />
+    <Contact />
+  </main>
+</Layout>

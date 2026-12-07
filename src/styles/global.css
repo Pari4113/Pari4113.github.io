@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------- */
+/* Design tokens — adapted from Microsoft Fluent 2's neutral + brand ramps,
+   shifted to a cool blue-tinted scale so surfaces read as "designed" rather
+   than flat white/black. */
+/* ---------------------------------------------------------------------- */
+
+:root {
+  /* Fluent brand ramp (Comm Blue) */
+  --brand-10: #061724;
+  --brand-20: #082338;
+  --brand-40: #0c3b5e;
+  --brand-60: #0f548c;
+  --brand-80: #0f6cbd;
+  --brand-90: #2886de;
+  --brand-100: #479ef5;
+  --brand-120: #77b7f7;
+  --brand-140: #b4d6fa;
+  --brand-160: #ebf3fc;
+
+  /* Fluent accent (Teal) — secondary, used for data/pipeline highlights */
+  --accent-30: #032b2b;
+  --accent-50: #054145;
+  --accent-70: #08585c;
+  --accent-90: #206b74;
+  --accent-110: #38a9ad;
+  --accent-130: #6fcdd1;
+  --accent-150: #b8ecec;
+
+  /* Neutral ramp — light, cool blue-tinted (never pure white except raised cards) */
+  --neutral-bg-1: #f6f8fc;
+  --neutral-bg-2: #eaeff8;
+  --neutral-bg-3: #ffffff;
+  --neutral-bg-4: #dde5f2;
+  --neutral-stroke-1: #dee4f0;
+  --neutral-stroke-2: #c7d0e3;
+  --neutral-fg-1: #12151f;
+  --neutral-fg-2: #3b4256;
+  --neutral-fg-3: #656e87;
+
+  /* Ambient background wash — visible everywhere, not just the hero */
+  --wash-1: rgba(15, 108, 189, 0.07);
+  --wash-2: rgba(56, 169, 173, 0.06);
+  --wash-3: rgba(15, 108, 189, 0.045);
+
+  /* Runtime tokens (rt-*): the values that actually flip between light/dark.
+     Kept under a distinct prefix so the @theme inline block below can map
+     Tailwind's --color-* names to these without a self-referential var(). */
+  --rt-bg: var(--neutral-bg-1);
+  --rt-bg-subtle: var(--neutral-bg-2);
+  --rt-bg-raised: var(--neutral-bg-3);
+  --rt-border: var(--neutral-stroke-1);
+  --rt-fg: var(--neutral-fg-1);
+  --rt-fg-muted: var(--neutral-fg-3);
+  --rt-brand: var(--brand-80);
+  --rt-brand-strong: var(--brand-60);
+  --rt-brand-soft: var(--brand-160);
+  --rt-accent: var(--accent-110);
+  --rt-accent-soft: var(--accent-150);
+
+  --rt-shadow-card: 0 1px 2px rgba(20, 30, 60, 0.06), 0 8px 24px -8px rgba(20, 30, 60, 0.14);
+  --rt-shadow-card-hover: 0 2px 4px rgba(20, 30, 60, 0.08), 0 16px 40px -12px rgba(20, 30, 60, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --neutral-bg-1: #0a0e16;
+    --neutral-bg-2: #10141f;
+    --neutral-bg-3: #161c2b;
+    --neutral-bg-4: #1e2536;
+    --neutral-stroke-1: #242c40;
+    --neutral-stroke-2: #303a52;
+    --neutral-fg-1: #eef1f8;
+    --neutral-fg-2: #c5cce0;
+    --neutral-fg-3: #8891a8;
+
+    --wash-1: rgba(71, 158, 245, 0.12);
+    --wash-2: rgba(111, 205, 209, 0.09);
+    --wash-3: rgba(71, 158, 245, 0.07);
+
+    --rt-bg: var(--neutral-bg-1);
+    --rt-bg-subtle: var(--neutral-bg-2);
+    --rt-bg-raised: var(--neutral-bg-3);
+    --rt-border: var(--neutral-stroke-1);
+    --rt-fg: var(--neutral-fg-1);
+    --rt-fg-muted: var(--neutral-fg-3);
+    --rt-brand: var(--brand-100);
+    --rt-brand-strong: var(--brand-120);
+    --rt-brand-soft: var(--brand-20);
+    --rt-accent: var(--accent-130);
+    --rt-accent-soft: var(--accent-30);
+
+    --rt-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+    --rt-shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px -12px rgba(0, 0, 0, 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  --neutral-bg-1: #0a0e16;
+  --neutral-bg-2: #10141f;
+  --neutral-bg-3: #161c2b;
+  --neutral-bg-4: #1e2536;
+  --neutral-stroke-1: #242c40;
+  --neutral-stroke-2: #303a52;
+  --neutral-fg-1: #eef1f8;
+  --neutral-fg-2: #c5cce0;
+  --neutral-fg-3: #8891a8;
+
+  --wash-1: rgba(71, 158, 245, 0.12);
+  --wash-2: rgba(111, 205, 209, 0.09);
+  --wash-3: rgba(71, 158, 245, 0.07);
+
+  --rt-bg: var(--neutral-bg-1);
+  --rt-bg-subtle: var(--neutral-bg-2);
+  --rt-bg-raised: var(--neutral-bg-3);
+  --rt-border: var(--neutral-stroke-1);
+  --rt-fg: var(--neutral-fg-1);
+  --rt-fg-muted: var(--neutral-fg-3);
+  --rt-brand: var(--brand-100);
+  --rt-brand-strong: var(--brand-120);
+  --rt-brand-soft: var(--brand-20);
+  --rt-accent: var(--accent-130);
+  --rt-accent-soft: var(--accent-30);
+
+  --rt-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  --rt-shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --color-bg: var(--rt-bg);
+  --color-bg-subtle: var(--rt-bg-subtle);
+  --color-bg-raised: var(--rt-bg-raised);
+  --color-border: var(--rt-border);
+  --color-fg: var(--rt-fg);
+  --color-fg-muted: var(--rt-fg-muted);
+  --color-brand: var(--rt-brand);
+  --color-brand-strong: var(--rt-brand-strong);
+  --color-brand-soft: var(--rt-brand-soft);
+  --color-accent: var(--rt-accent);
+  --color-accent-soft: var(--rt-accent-soft);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light dark;
+  }
+
+  body {
+    position: relative;
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ambient wash — fixed behind all content so scrolling never hits a flat
+     single-color canvas, in either theme. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -20;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 900px 560px at 12% -8%, var(--wash-1), transparent 60%),
+      radial-gradient(ellipse 760px 520px at 105% 18%, var(--wash-2), transparent 55%),
+      radial-gradient(ellipse 1000px 640px at 45% 108%, var(--wash-3), transparent 60%);
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: white;
+  }
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@layer utilities {
+  .animate-marquee-left {
+    animation: marquee-left 32s linear infinite;
+  }
+
+  .animate-marquee-right {
+    animation: marquee-right 38s linear infinite;
+  }
+
+  .marquee-row:hover .animate-marquee-left,
+  .marquee-row:hover .animate-marquee-right {
+    animation-play-state: paused;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .shadow-card {
+    box-shadow: var(--rt-shadow-card);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--rt-shadow-card-hover);
+  }
+
+  .text-gradient-brand {
+    background-image: linear-gradient(90deg, var(--color-brand-strong), var(--color-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Thin gradient accent bar along the top edge of a card — used to break up
+     flat card surfaces with a touch of brand color. */
+  .card-accent-top {
+    position: relative;
+  }
+
+  .card-accent-top::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--color-brand), var(--color-accent));
+    opacity: 0.9;
+  }
+}

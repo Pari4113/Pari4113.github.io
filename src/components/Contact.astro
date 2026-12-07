@@ -1,0 +1,61 @@
+---
+import { profile } from "../data/resume";
+---
+
+<section id="contact" class="mx-auto max-w-5xl px-6 py-24">
+  <div
+    class="relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-raised)] px-8 py-16 text-center shadow-card"
+  >
+    <div
+      class="pointer-events-none absolute inset-0 -z-10 opacity-60"
+      style={{
+        background:
+          "radial-gradient(circle at 50% -20%, var(--color-brand-soft), transparent 60%)",
+      }}
+    >
+    </div>
+
+    <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--color-brand)]">
+      Contact
+    </p>
+    <h2 class="mx-auto mt-3 max-w-xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+      Let's talk about data.
+    </h2>
+    <p class="mx-auto mt-4 max-w-md text-[var(--color-fg-muted)]">
+      Open to Data Engineering, Analytics, and Operations roles — reach out or grab my résumé.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href={`mailto:${profile.email}`}
+        class="inline-flex items-center gap-2 rounded-full bg-[var(--color-brand)] px-5 py-2.5 text-sm font-semibold text-white shadow-card transition-transform hover:-translate-y-0.5 hover:shadow-card-hover"
+      >
+        {profile.email}
+      </a>
+      <a
+        href={profile.resumeHref}
+        download
+        class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] px-5 py-2.5 text-sm font-semibold transition-colors hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]"
+      >
+        Download Résumé
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="mx-auto max-w-5xl px-6 pb-10 pt-4">
+  <div
+    class="flex flex-col items-center justify-between gap-3 border-t border-[var(--color-border)] pt-6 text-sm text-[var(--color-fg-muted)] sm:flex-row"
+  >
+    <p>© {new Date().getFullYear()} {profile.name}</p>
+    <div class="flex items-center gap-5">
+      <a href={profile.github} target="_blank" rel="noreferrer" class="hover:text-[var(--color-brand)]">
+        GitHub
+      </a>
+      <a href={profile.linkedin} target="_blank" rel="noreferrer" class="hover:text-[var(--color-brand)]">
+        LinkedIn
+      </a>
+      <a href="#top" class="hover:text-[var(--color-brand)]">Back to top</a>
+    </div>
+  </div>
+</footer>
